@@ -51,7 +51,7 @@ export function borrowItem(items: readonly Equipment[], id: number, userId: stri
   // return todo("CP3 borrowItem", items, id, userId);
 
   if (!canBorrow(items, id, userId)) {
-    throw new Error("ไม่สามารถยืมอุปกรณ์ได้")
+    throw new Error("ไม่สามารถยืมอุปกรณ์ได้เกิน 3 ชิ้น")
   }
   return items.map((item) =>
     item.id === id ? { ...item, status: "borrowed", borrowedBy: userId } : item
